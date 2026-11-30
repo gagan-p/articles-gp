@@ -110,7 +110,7 @@ dominant.
 
 # The Trap (Diagram)
 
-``` {.mermaid file="trap.png"}
+```{mermaid}
 flowchart TD
     A[Death of Proprietor] --> B[Registration Cancelled<br/>by Family/Jurisdictional Officer]
     B --> C[Heir Obtains New GSTIN]
@@ -125,7 +125,7 @@ flowchart TD
 
 # The Judicial Bypass (Diagram)
 
-``` {.mermaid file="bypass.png"}
+```{mermaid}
 flowchart LR
     A[Portal Deadlock] --> B[Gather Documents:<br/>Death Cert, Heirship, Returns, Audit]
     B --> C[File Writ Petition<br/>under Article 226]
