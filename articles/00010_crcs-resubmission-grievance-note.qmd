@@ -1,0 +1,8 @@
+---
+title: "Moved"
+---
+
+```{=html}
+<meta http-equiv="refresh" content="0; url=00010-crcs-resubmission-grievance-note-30nov26.html">
+<p>This article has moved to <a href="00010-crcs-resubmission-grievance-note-30nov26.html">its new address</a>.</p>
+```
