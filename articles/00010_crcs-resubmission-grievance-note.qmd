@@ -1,5 +1,5 @@
 ---
-css: styles.css
+css: 00010_crcs-resubmission-grievance-note.css
 author: gp
 date: 2026-11-27
 subtitle: A depositor\'s claim, a data error, and a Submit that does
@@ -145,7 +145,7 @@ Portal](https://mocrefund.crcs.gov.in/depositor/#/depositor/login) .
 
 # The Claim status
 
-<figure width="72ch" style="width:72ch;">
+<figure width="72ch" style="width:72ch; max-width:100%;">
 <img
 src="../articles-img/00010-0001-depositor-reg+login_redacted.png" />
 <figcaption>The Claim Registration and login flow</figcaption>
@@ -162,7 +162,8 @@ There are two observations
     linked to AADHAAR number + AADHAAR linked mobile number
 -   5\. Once a claimant is registered, there seems no way to re-register
 
-<figure id="fig:claim-status   " width="72ch" style="width:72ch;">
+<figure id="fig-claim-status" width="72ch"
+style="width:72ch; max-width:100%;">
 <img
 src="../articles-img/00010-0002-claim-status-dashboard-redacted.png" />
 <figcaption>The Claim status</figcaption>
@@ -209,10 +210,11 @@ Before we proceed lets note few points
     login screen
 -   b\) There is no nomenclature of a \"CRN No\" in the \"Depositors
     registration \" or \"Depositor Log in\" flow.See [Claim status
-    dashboard](fig:claim-status)
+    dashboard](#fig-claim-status)
 -   c\) We also see a deficiency code , see the image below
 
-<figure id="fig:The-deficiency " width="72ch" style="width:72ch;">
+<figure id="fig-The-deficiency" width="72ch"
+style="width:72ch; max-width:100%;">
 <img
 src="../articles-img/00010-0003-deficiency-helper-text-redacted.png" />
 <figcaption>The deficiency on the portal</figcaption>
@@ -223,10 +225,10 @@ code](https://mocresubmit.crcs.gov.in/resubmission/#/deficiency-code-description
 on the portal does not have this specific code description.
 
 Now we will explore the deficiency per se, See [Claim status
-dashboard](fig:claim-status). When we read the
-[deficiency-note](fig:The-deficiency), this wants the depositor/claimant
-to update the \"Account No\". Lets explore the actual deficiency, what I
-note
+dashboard](#fig-claim-status). When we read the
+[deficiency-note](#fig-The-deficiency), this wants the
+depositor/claimant to update the \"Account No\". Lets explore the actual
+deficiency, what I note
 
 -   a\) The review of the claim concludes that the \"Account No\" is
     wrong
@@ -242,8 +244,8 @@ note
 
 # The rectification attempt
 
-<figure id="fig:The-Rectification-Process " width="72ch"
-style="width:72ch;">
+<figure id="fig-The-Rectification-Process" width="72ch"
+style="width:72ch; max-width:100%;">
 <img
 src="../articles-img/00010-0004-deficiency-rectification-redacted.png" />
 <figcaption>The deficiency on the portal</figcaption>
@@ -252,8 +254,8 @@ src="../articles-img/00010-0004-deficiency-rectification-redacted.png" />
 -   c\) I cant do anything on the \"Account No\" as that is the right
     one, the action item is explicitly mentioned in the helper text
 
-<figure id="fig:The-Rectification-Action Item " width="72ch"
-style="width:72ch;">
+<figure id="fig-The-Rectification-Action-Item" width="72ch"
+style="width:72ch; max-width:100%;">
 <img
 src="../articles-img/00010-0005-deficiency-actionitem-redacted.png" />
 <figcaption>The rectification action</figcaption>
@@ -264,8 +266,8 @@ src="../articles-img/00010-0005-deficiency-actionitem-redacted.png" />
 
 # The bottleneck
 
-<figure id="fig:The-Rectification-Deadend " width="72ch"
-style="width:72ch;">
+<figure id="fig-The-Rectification-Deadend" width="72ch"
+style="width:72ch; max-width:100%;">
 <img
 src="../articles-img/00010-0006-rectification-failure-submision-redacted.png" />
 <figcaption>The rectification dead end</figcaption>
@@ -298,7 +300,7 @@ Sch3). An investor can hold two accounts in each scheme. Aadhaar is
 already a globally unique identifier, so an account path built on it is
 unique without any local number.
 
-``` {#fig:identity-pyramid .text}
+``` {#fig-identity-pyramid .text}
                  Regulator
              ------------------
             Organizations (O1..O3)
@@ -343,7 +345,7 @@ I opened the update form and checked the account number against the
 passbook. It matches. The portal\'s own helper text says the account
 number does not match the society\'s records,and advises contacting the
 society. We have already observed [the dead
-end](fig:The-Rectification-Deadend) with the error
+end](#fig-The-Rectification-Deadend) with the error
 
 > Claim with Other membership number in same society already processed
 
@@ -351,7 +353,7 @@ The message reports the conflict but gives no route out. The next step
 is blocked with an error asking for error-free information on at least
 one claim.
 
-<figure width="72ch" style="width:72ch;">
+<figure width="72ch" style="width:72ch; max-width:100%;">
 <img
 src="../articles-img/00010-0007-restriction-to-proceed-redacted.png" />
 <figcaption>Error-free prompt</figcaption>
@@ -363,7 +365,7 @@ Once the claim route was blocked, the grievance page was the only option
 left. It is labelled Grievance. It has a Name, Email, Mobile Number and
 a Message field.
 
-<figure width="72ch" style="width:72ch;">
+<figure width="72ch" style="width:72ch; max-width:100%;">
 <img
 src="../articles-img/00010-0008-grievance-submission-redacted.png" />
 <figcaption>Grievance form filled</figcaption>
@@ -388,7 +390,7 @@ request. The app contains no grievance endpoint and no submit method.
 The form\'s markup is a leftover from a login template: its action is
 `/user/login`{.verbatim} and its id is `user-login-form`{.verbatim}.
 
-<figure width="72ch" style="width:72ch;">
+<figure width="72ch" style="width:72ch; max-width:100%;">
 <img
 src="../articles-img/00010-0009-grievance-console-nonfunctional-redacted.png" />
 <figcaption>Console session checks after Submit</figcaption>

@@ -1,0 +1,37 @@
+/* 00010_crcs-resubmission-grievance-note.css
+ *
+ * Stylesheet for this article only. The org-to-qmd workflow copies
+ * articles_original_org/<base>.css to articles/<base>.css and writes
+ * "css: <base>.css" into the qmd front matter, so the name has to match the
+ * article's base name exactly.
+ *
+ * Why the width is set on the image and not on the <figure>: Org's
+ * #+ATTR_HTML puts :width/:style on the <figure> as soon as the link carries a
+ * #+CAPTION, and <figure width="72ch"> is not a valid HTML attribute. Sizing the
+ * image here makes every figure 72 characters wide, named or not.
+ */
+
+figure {
+  width: 72ch;
+  max-width: 100%;
+  margin: 1em auto;
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figure figcaption {
+  font-size: 0.9em;
+  color: #555555;
+  margin-top: 0.4em;
+}
+
+/* A stray image that never became a figure still cannot overflow the column. */
+main img,
+.content img {
+  max-width: 100%;
+  height: auto;
+}
