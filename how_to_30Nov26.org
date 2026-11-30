@@ -1,0 +1,225 @@
+# -*- fill-column: 72 -*-
+#+TITLE:  How to publish an article (step by step)
+#+AUTHOR: gp
+#+DATE: 2026-11-30
+#+STARTUP: overview indent
+#+OPTIONS: toc:3 num:t ^:nil
+#+PROPERTY: header-args :exports both :eval no-export
+#+PROPERTY: header-args:<lang> :results output
+
+# Local Variables:
+# fill-column: 72
+# eval: (progn (visual-line-mode 1) (setq-local buffer-display-table (or buffer-display-table (make-display-table))) (aset buffer-display-table ?\r []))
+# End:
+
+* What this system does, in one sentence
+
+You write an article in a plain text file. You save it in one folder.
+You send it to GitHub. GitHub turns it into a web page and puts the
+page on the internet. You do not install anything on your computer
+to make the page.
+
+* The words we use
+
+- *Org file.* A plain text file that ends in =.org=. This is what you
+  write. It lives in the folder =articles_original_org/=.
+- *qmd file.* A file that ends in =.qmd=. GitHub makes it from your
+  org file. You do not write qmd files by hand.
+- *HTML page.* The web page a reader sees. GitHub makes it from the
+  qmd file.
+- *Repository (repo).* The folder that GitHub keeps for this project.
+  Its name is =gagan-p/articles-gp=.
+- *Branch.* A named line of work inside the repo. The branch that
+  publishes is called =main=.
+- *Commit.* One saved set of changes.
+- *Push.* Sending your commits from your computer to GitHub.
+- *Runner.* A temporary Linux computer that GitHub starts for each
+  job. It does the work and then it is thrown away.
+- *Workflow.* A rule file in =.github/workflows/= that tells the runner
+  what to do.
+- *gh-pages.* A branch that GitHub reads to show the web site.
+
+* The one rule to remember
+
+A push to =main= publishes. A push to any other branch does not
+publish. Testing happens on other branches. Publishing happens on
+=main=.
+
+* Step 1: write your article
+
+1. Open the folder =articles_original_org/= in your editor.
+2. Create a new file. Name it with the article number and a topic, for
+   example =00011_my-topic.org=. The number is five digits.
+3. Save the file in that folder only. Files in sub-folders are not
+   published.
+
+* Step 2: add a title and date at the top
+
+At the top of your file, write these lines exactly:
+
+#+begin_example
+#+TITLE: My article title
+#+AUTHOR: gp
+#+DATE: 2026-11-30
+#+end_example
+
+* Step 3: write your text
+
+Write normal sentences. Use =*star*= around a word to make it bold.
+Use =* Heading= at the start of a line to make a heading. One star is
+a big heading. Two stars is a smaller heading.
+
+* Step 4: add a diagram (optional)
+
+A diagram is written as a block. A block starts with =#+begin_src= and
+the diagram type, and ends with =#+end_src=. Here is a small example:
+
+#+begin_example
+#+begin_src pikchr
+box "start" ; arrow ; circle "end"
+#+end_src
+#+end_example
+
+The diagram types that work are:
+
+- =pikchr= and =pic=: boxes, circles, arrows. Drawn as a picture
+  inside the page.
+- =mermaid=: flowcharts. Drawn by the reader's browser.
+- =dot=: graph drawings (Graphviz). Drawn as a picture inside the page.
+- =d2=: box-and-arrow drawings. Drawn as a picture inside the page.
+- =ojs=: interactive charts. Run by the reader's browser.
+
+Not working yet, so do not use these:
+
+- =ditaa=: turned off. Its blocks show as plain text.
+- =asymptote=: not added yet. Its blocks show as plain text.
+- =tikz=: not added yet. Its blocks show as plain text.
+
+You do not make pictures yourself. You write the text, and the page
+draws it.
+
+* Step 5: add an image (optional)
+
+Images you supply go in the folder =articles-img/=. Each image name is:
+
+#+begin_example
+NNNNN-IIII-short-name.png
+#+end_example
+
+=NNNNN= is the article number. =IIII= is the image number inside that
+article, starting at 0001. Example: =00011-0001-login-screen.png=.
+
+Images are not published yet. The site does not copy the folder to
+GitHub, so an image link shows as a broken picture.
+
+* Step 6: test on your computer (optional, recommended)
+
+You can look at your work before GitHub sees it. Ask for help if this
+step is hard.
+
+* Step 7: send your work to GitHub
+
+Run these lines in your fish terminal, one at a time, in the repo folder:
+
+#+begin_src fish
+git add articles_original_org/00011_my-topic.org
+git commit -m "article: my topic" -m "Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>"
+git push origin main
+#+end_src
+
+Replace =00011_my-topic.org= with the name of your file.
+
+If =git push= says it was rejected, run =git pull --rebase origin main=
+first, then push again. This happens because GitHub has added its own
+commit to =main=.
+
+* Step 8: watch GitHub do the work
+
+After your push to =main=, GitHub does three things in order:
+
+1. *Convert.* A runner converts your org file to a qmd file. It saves
+   the qmd file in =articles/= and pushes it back to =main=.
+2. *Render.* Another runner turns the qmd file into an HTML page.
+3. *Publish.* The HTML page is copied to the =gh-pages= branch.
+
+Check the progress with:
+
+#+begin_src fish
+gh run list --branch main --limit 3 -R gagan-p/articles-gp
+#+end_src
+
+A green check mark means the step worked. A red cross means it did
+not.
+
+* Step 9: see your page
+
+After the Render step is green, your page is on the internet at:
+
+#+begin_example
+https://gagan-p.github.io/articles-gp/articles/my-topic.html
+#+end_example
+
+Replace =my-topic= with your file name, without the number and the
+=.org= ending. Wait one minute after the green check. Then refresh the
+page in your browser.
+
+* How the pieces fit together
+
+#+begin_example
+you write articles_original_org/NAME.org
+        |
+        |  push to main
+        v
+GitHub runs Convert  -> makes articles/NAME.qmd, pushes it to main
+        |
+        v
+GitHub runs Render   -> makes the HTML, pushes it to gh-pages
+        |
+        v
+GitHub Pages shows the page on the internet
+#+end_example
+
+The runner uses a prepared tool kit. That tool kit is stored as a
+container image named =ghcr.io/gagan-p/articles-gp-tools:latest=. It
+is built from the file =Containerfile= by the workflow =build-tools-image.yml=.
+It is rebuilt only when =Containerfile= changes.
+
+* Testing a change without publishing it
+
+Use a branch other than =main=. For example =feat/tools-image=.
+
+1. Push your change to that branch.
+2. Start the Convert run by hand:
+
+#+begin_src fish
+gh workflow run "Convert org to qmd" --ref feat/tools-image -R gagan-p/articles-gp
+#+end_src
+
+3. Start the Render run by hand:
+
+#+begin_src fish
+gh workflow run "Render and Deploy Quarto Site" --ref feat/tools-image -R gagan-p/articles-gp
+#+end_src
+
+Render on a branch builds the site but does not publish it. Only
+=main= publishes.
+
+* Where things stand today (30 November 2026)
+
+- Works: the convert step, the render step, publishing from =main=,
+  and the diagram types pikchr, pic, mermaid, dot, d2, and ojs.
+- Not working: ditaa (turned off), asymptote (not added yet), and tikz
+  (not added yet). Their blocks show as plain text.
+- Not published: the images in =articles-img/=.
+- Test page: =articles/test.html= is a test page. Remove it when you
+  no longer need it.
+- Leftover workflow files: =install-deps.yml=, =test-installs.yml=,
+  =tmate-debug.yml=, and =upterm-debug.yml= are not used by the
+  publish path.
+
+* Words that matter, in plain English
+
+- *Push* means send to GitHub.
+- *Pull* means bring from GitHub.
+- *Merge* means combine two lines of work into one.
+- *Publish* means the page is on the internet for readers.

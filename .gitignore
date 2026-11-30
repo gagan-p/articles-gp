@@ -29,3 +29,9 @@ Thumbs.db
 
 # Windows ADS artifacts (WSL)
 *Zone.Identifier
+
+# Local-only work: WIP drafts and test files (never published)
+articles_orig_org_wip/
+articles_original_org/may-be-a-rail-that-we-did-not-need.org
+articles_original_org/orig_for_test.org
+articles_original_org/test_dir/
