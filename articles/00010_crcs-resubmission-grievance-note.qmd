@@ -145,7 +145,7 @@ Portal](https://mocrefund.crcs.gov.in/depositor/#/depositor/login) .
 
 # The Claim status
 
-<figure width="64%" style="width:64%;">
+<figure width="72ch" style="width:72ch;">
 <img
 src="../articles-img/00010-0001-depositor-reg+login_redacted.png" />
 <figcaption>The Claim Registration and login flow</figcaption>
@@ -162,7 +162,7 @@ There are two observations
     linked to AADHAAR number + AADHAAR linked mobile number
 -   5\. Once a claimant is registered, there seems no way to re-register
 
-<figure id="fig:claim-status   " width="64%" style="width:64%;">
+<figure id="fig:claim-status   " width="72ch" style="width:72ch;">
 <img
 src="../articles-img/00010-0002-claim-status-dashboard-redacted.png" />
 <figcaption>The Claim status</figcaption>
@@ -212,7 +212,7 @@ Before we proceed lets note few points
     dashboard](fig:claim-status)
 -   c\) We also see a deficiency code , see the image below
 
-<figure id="fig:The-deficiency " width="64%" style="width:64%;">
+<figure id="fig:The-deficiency " width="72ch" style="width:72ch;">
 <img
 src="../articles-img/00010-0003-deficiency-helper-text-redacted.png" />
 <figcaption>The deficiency on the portal</figcaption>
@@ -242,8 +242,8 @@ note
 
 # The rectification attempt
 
-<figure id="fig:The-Rectification-Process " width="64%"
-style="width:64%;">
+<figure id="fig:The-Rectification-Process " width="72ch"
+style="width:72ch;">
 <img
 src="../articles-img/00010-0004-deficiency-rectification-redacted.png" />
 <figcaption>The deficiency on the portal</figcaption>
@@ -252,8 +252,8 @@ src="../articles-img/00010-0004-deficiency-rectification-redacted.png" />
 -   c\) I cant do anything on the \"Account No\" as that is the right
     one, the action item is explicitly mentioned in the helper text
 
-<figure id="fig:The-Rectification-Action Item " width="64%"
-style="width:64%;">
+<figure id="fig:The-Rectification-Action Item " width="72ch"
+style="width:72ch;">
 <img
 src="../articles-img/00010-0005-deficiency-actionitem-redacted.png" />
 <figcaption>The rectification action</figcaption>
@@ -264,8 +264,8 @@ src="../articles-img/00010-0005-deficiency-actionitem-redacted.png" />
 
 # The bottleneck
 
-<figure id="fig:The-Rectification-Deadend " width="64%"
-style="width:64%;">
+<figure id="fig:The-Rectification-Deadend " width="72ch"
+style="width:72ch;">
 <img
 src="../articles-img/00010-0006-rectification-failure-submision-redacted.png" />
 <figcaption>The rectification dead end</figcaption>
@@ -351,7 +351,7 @@ The message reports the conflict but gives no route out. The next step
 is blocked with an error asking for error-free information on at least
 one claim.
 
-<figure width="64%" style="width:64%;">
+<figure width="72ch" style="width:72ch;">
 <img
 src="../articles-img/00010-0007-restriction-to-proceed-redacted.png" />
 <figcaption>Error-free prompt</figcaption>
@@ -363,7 +363,7 @@ Once the claim route was blocked, the grievance page was the only option
 left. It is labelled Grievance. It has a Name, Email, Mobile Number and
 a Message field.
 
-<figure width="64%" style="width:64%;">
+<figure width="72ch" style="width:72ch;">
 <img
 src="../articles-img/00010-0008-grievance-submission-redacted.png" />
 <figcaption>Grievance form filled</figcaption>
@@ -388,7 +388,7 @@ request. The app contains no grievance endpoint and no submit method.
 The form\'s markup is a leftover from a login template: its action is
 `/user/login`{.verbatim} and its id is `user-login-form`{.verbatim}.
 
-<figure width="64%" style="width:64%;">
+<figure width="72ch" style="width:72ch;">
 <img
 src="../articles-img/00010-0009-grievance-console-nonfunctional-redacted.png" />
 <figcaption>Console session checks after Submit</figcaption>
