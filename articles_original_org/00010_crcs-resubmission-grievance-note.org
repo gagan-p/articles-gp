@@ -146,7 +146,7 @@ process and I could login to the
 * The Claim status 
 
 #+CAPTION: The Claim Registration and login flow
-#+ATTR_HTML: :width 64% :style width:64%;
+#+ATTR_HTML: :width 72ch :style width:72ch;
 [[file:../articles-img/00010-0001-depositor-reg+login_redacted.png]]
 
 There are two observations
@@ -162,7 +162,7 @@ There are two observations
 
 #+NAME: fig:claim-status   
 #+CAPTION: The Claim status
-#+ATTR_HTML: :width 64% :style width:64%;
+#+ATTR_HTML: :width 72ch :style width:72ch;
 [[file:../articles-img/00010-0002-claim-status-dashboard-redacted.png]]
 
 * The deficiency ==> what was wrong 
@@ -207,7 +207,7 @@ Before we proceed lets note few points
 
 #+NAME: fig:The-deficiency 
 #+CAPTION: The deficiency on the portal 
-#+ATTR_HTML: :width 64% :style width:64%;
+#+ATTR_HTML: :width 72ch :style width:72ch;
 [[file:../articles-img/00010-0003-deficiency-helper-text-redacted.png]]
 
 but the [[https://mocresubmit.crcs.gov.in/resubmission/#/deficiency-code-description][published deficiency code]]  on the portal does not have this
@@ -235,7 +235,7 @@ wrong, where as the "Membership No" is wrong.
 
 #+NAME: fig:The-Rectification-Process 
 #+CAPTION: The deficiency on the portal 
-#+ATTR_HTML: :width 64% :style width:64%;
+#+ATTR_HTML: :width 72ch :style width:72ch;
 [[file:../articles-img/00010-0004-deficiency-rectification-redacted.png]]
 
 - c) I cant do anything on the "Account No" as that is the right one,
@@ -243,7 +243,7 @@ wrong, where as the "Membership No" is wrong.
 
 #+NAME: fig:The-Rectification-Action Item 
 #+CAPTION: The rectification action 
-#+ATTR_HTML: :width 64% :style width:64%;
+#+ATTR_HTML: :width 72ch :style width:72ch;
 [[file:../articles-img/00010-0005-deficiency-actionitem-redacted.png]]
 
 - d) If I want to change the "Membership No" which is the right thing
@@ -253,7 +253,7 @@ wrong, where as the "Membership No" is wrong.
   
 #+NAME: fig:The-Rectification-Deadend 
 #+CAPTION: The rectification dead end  
-#+ATTR_HTML: :width 64% :style width:64%;
+#+ATTR_HTML: :width 72ch :style width:72ch;
 [[file:../articles-img/00010-0006-rectification-failure-submision-redacted.png]]
 
 Now I am stuck. The only route available seems to be the grievance tab
@@ -342,7 +342,7 @@ is blocked with an error asking for error-free information on at least
 one claim.
 
 #+CAPTION: Error-free prompt
-#+ATTR_HTML: :width 64% :style width:64%;
+#+ATTR_HTML: :width 72ch :style width:72ch;
 [[file:../articles-img/00010-0007-restriction-to-proceed-redacted.png]]
 
 * The Submit button
@@ -353,7 +353,7 @@ a Message field.
 
 
 #+CAPTION: Grievance form filled
-#+ATTR_HTML: :width 64% :style width:64%;
+#+ATTR_HTML: :width 72ch :style width:72ch;
 [[file:../articles-img/00010-0008-grievance-submission-redacted.png]]
 
 The Message field holds one line of about sixty characters. I filled
@@ -378,7 +378,7 @@ The form's markup is a leftover from a login template: its action is
 =/user/login= and its id is =user-login-form=.
 
 #+CAPTION: Console session checks after Submit
-#+ATTR_HTML: :width 64% :style width:64%;
+#+ATTR_HTML: :width 72ch :style width:72ch;
 [[file:../articles-img/00010-0009-grievance-console-nonfunctional-redacted.png]]
 
 
