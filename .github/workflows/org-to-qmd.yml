@@ -14,33 +14,17 @@ permissions:
 jobs:
   convert:
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/gagan-p/articles-gp-tools:latest
 
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Install diagram tools (apt)
-        run: |
-          sudo apt-get update
-          # ditaa disabled: no article uses it (see how_to_12Nov26.org)
-          # sudo apt-get install -y graphviz groff ditaa
-          sudo apt-get install -y graphviz groff
-
-      - name: Install mermaid-cli, d2
-        run: |
-          npm install -g @mermaid-js/mermaid-cli
-          # d2: get latest version from API, then download
-          D2_URL=$(curl -sL https://api.github.com/repos/d2lang/d2/releases/latest | grep '"browser_download_url"' | grep 'linux-amd64.tar.gz' | head -1 | cut -d'"' -f4)
-          curl -sSL "$D2_URL" | tar -xz -C /usr/local/bin
-
-      - name: Set up Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-        with:
-          version: '1.8.27'
-
       - name: Convert org files to qmd
         run: |
-          find articles_original_org -name "*.org" | while read f; do
+          # top level only: test_dir/ and other subfolders are not published
+          find articles_original_org -maxdepth 1 -name "*.org" | while read f; do
             base=$(basename "$f" .org)
             quarto pandoc "$f" \
               --from org \
@@ -74,5 +58,6 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "auto: convert org sources to qmd"
+            git pull --rebase
             git push
           fi
