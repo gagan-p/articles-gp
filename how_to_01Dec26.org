@@ -1,0 +1,239 @@
+# -*- fill-column: 72 -*-
+#+TITLE:  How to publish an article (step by step)
+#+AUTHOR: gp
+#+DATE: 2026-12-01
+#+STARTUP: overview indent
+#+OPTIONS: toc:3 num:t ^:nil
+#+PROPERTY: header-args :exports both :eval no-export
+#+PROPERTY: header-args:<lang> :results output
+
+# Local Variables:
+# fill-column: 72
+# eval: (progn (visual-line-mode 1) (setq-local buffer-display-table (or buffer-display-table (make-display-table))) (aset buffer-display-table ?\r []))
+# End:
+
+* What this system does
+
+You write an article as a plain text file (an org file). You push it
+to GitHub. GitHub turns it into a web page and publishes it. You do
+not need anything installed for the page to be built.
+
+* Words used in this guide
+
+- *Org file:* the article you write. It ends in =.org=.
+- *qmd file:* the file GitHub makes from your org file. Never edit it
+  by hand. It ends in =.qmd=.
+- *Repo:* the project on GitHub, =gagan-p/articles-gp=.
+- *main:* the branch that publishes. A push to =main= publishes.
+- *Push:* send your saved changes to GitHub.
+- *Pull:* bring GitHub's changes to your computer.
+- *Runner:* a temporary Linux computer GitHub starts for each job.
+- *Index:* the home page list of articles, in =index.qmd=.
+
+* The naming rules
+
+- Article file: =nnnnn-name-ddmmmyy.org=. Example:
+  =00011-my-topic-01dec26.org=.
+  - =nnnnn= is the five-digit article number. Never reuse a number.
+  - =name= uses lowercase words joined by hyphens.
+  - =ddmmmyy= is the date of the last change, for example =01dec26=.
+- Image file: =NNNNN-IIII-short-name.png=. Example:
+  =00011-0001-login-screen.png=. =IIII= is the image number inside the
+  article, starting at 0001.
+- Work in progress: while you are still writing, the file name ends
+  in =-wip-ddmmmyy=. Example: =00011-my-topic-wip-01dec26.org=.
+
+* Step 1: write the article locally
+
+1. Keep work in progress in the folder
+   =articles_orig_org_wip/=. Files in this folder never go to GitHub.
+2. When the article is finished, move it to =articles_original_org/=.
+   Remove the =-wip= part of the name and keep the date.
+   Example: =00011-my-topic-wip-01dec26.org= becomes
+   =00011-my-topic-01dec26.org=.
+3. Only files directly inside =articles_original_org/= are published.
+   Files in sub-folders are not published.
+
+* Step 2: add the title and date at the top
+
+#+begin_example
+#+TITLE: My article title
+#+AUTHOR: gp
+#+DATE: 2026-12-01
+#+end_example
+
+* Step 3: write the text
+
+- A line starting with one star is a big heading. Two stars is a smaller
+  heading.
+- Wrap a word in =*stars*= to make it bold.
+
+* Step 4: diagrams (optional)
+
+A diagram is a block that starts with =#+begin_src <type>= and ends
+with =#+end_src=. Example:
+
+#+begin_example
+#+begin_src pikchr
+box "start" ; arrow ; circle "end"
+#+end_src
+#+end_example
+
+Types that work:
+
+- =pikchr= and =pic=: boxes, circles, arrows. Drawn inside the page.
+- =mermaid=: flowcharts. Drawn by the reader's browser.
+- =dot=: Graphviz graphs. Drawn inside the page.
+- =d2=: box-and-arrow drawings. Drawn inside the page.
+- =ojs=: interactive charts. Run by the reader's browser.
+
+Types that do NOT work yet. Do not use them:
+
+- =ditaa=: turned off. Its blocks show as plain text.
+- =asymptote=: not added yet. Its blocks show as plain text.
+- =tikz=: not added yet. Its blocks show as plain text.
+
+Do not draw pictures yourself. Write the text, and the page draws it.
+
+* Step 5: images (optional)
+
+Put image files in the folder =articles-img/= and link them from the
+org file:
+
+#+begin_example
+[[file:../articles-img/00011-0001-login-screen.png]]
+#+end_example
+
+Images are published with the article when they are pushed to =main=.
+
+* Step 6: add the article to the index
+
+Open =index.qmd=. Under the line =## Published=, add one line at the top.
+The link text is the plain title, without number or date. The link goes
+to the HTML page name, which has the number and date:
+
+#+begin_example
+- [My article title](articles/00011-my-topic-01dec26.html)
+#+end_example
+
+Keep the newest article at the top.
+
+* Step 7: renaming an article that is already published
+
+If an article already has a page and you change its name, the old
+address must keep working. Leave a small redirect page at the old name:
+
+#+begin_example
+---
+title: "Moved"
+---
+
+```{=html}
+<meta http-equiv="refresh" content="0; url=NEW-NAME.html">
+<p>This article has moved to <a href="NEW-NAME.html">its new address</a>.</p>
+```
+#+end_example
+
+Replace =NEW-NAME= with the new page name, and save the file as
+=articles/OLD-NAME.qmd=.
+
+* Step 8: test on another branch (optional)
+
+Pushing to a branch other than =main= does not publish. Push your
+change there, then start the runs by hand:
+
+#+begin_src fish
+gh workflow run "Convert org to qmd" --ref feat/tools-image -R gagan-p/articles-gp
+gh workflow run "Render and Deploy Quarto Site" --ref feat/tools-image -R gagan-p/articles-gp
+#+end_src
+
+Render on a branch builds the site but does not publish it.
+
+To convert one org file on your own computer, without GitHub:
+
+#+begin_src fish
+sh scripts/convert_local.sh articles_original_org/00011-my-topic-01dec26.org
+#+end_src
+
+The output is written to =~/.cache/articles-gp/convert/=.
+
+* Step 9: send the work to GitHub
+
+Run these lines in fish, in the repo folder:
+
+#+begin_src fish
+git add articles_original_org/00011-my-topic-01dec26.org index.qmd
+git commit -m "article: my topic" -m "Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>"
+git pull --rebase origin main
+git push origin main
+#+end_src
+
+Replace the file name with your article's name. If the push is
+rejected, run the =pull --rebase= line again and then push again.
+
+* Step 10: watch GitHub publish
+
+After the push to =main=, GitHub runs three steps, one after another:
+
+1. *Convert:* makes the qmd file from your org file and pushes it back.
+2. *Render:* builds the HTML pages.
+3. *Publish:* copies the pages to the =gh-pages= branch, which the web
+   site reads.
+
+Check progress:
+
+#+begin_src fish
+gh run list --branch main --limit 3 -R gagan-p/articles-gp
+#+end_src
+
+A green check means the step worked. Wait for the Render step to be
+green, then open your page:
+
+#+begin_example
+https://gagan-p.github.io/articles-gp/articles/00011-my-topic-01dec26.html
+#+end_example
+
+* How the pieces fit together
+
+#+begin_example
+you write articles_original_org/NAME.org
+        |
+        |  push to main
+        v
+Convert  -> makes articles/NAME.qmd and pushes it to main
+        |
+        v
+Render   -> builds the HTML pages
+        |
+        v
+Publish  -> copies the pages to gh-pages; GitHub Pages serves them
+#+end_example
+
+The runner uses a prepared tool kit, the container image
+=ghcr.io/gagan-p/articles-gp-tools:latest=. It is built from
+=Containerfile= by =build-tools-image.yml= and rebuilt only when
+=Containerfile= changes.
+
+* Local-only folders (never pushed)
+
+- =articles_orig_org_wip/=: work in progress and drafts.
+- =articles_original_org/test_dir/= and test files: test material.
+
+These folders are listed in =.gitignore=. Your local copies of
+=articles/= and =articles-img/= are not kept on disk. GitHub keeps them.
+
+* Where things stand today (01 December 2026)
+
+- Works: convert, render, publish from =main=, and the diagram types
+  pikchr, pic, mermaid, dot, d2, and ojs.
+- Does not work yet: ditaa (turned off), asymptote, tikz.
+- Published: the images in =articles-img/=.
+- Test page: =articles/test.qmd= is a test page. Remove it when no
+  longer needed.
+
+* Plain-English words
+
+- *Push:* send to GitHub.
+- *Pull:* bring from GitHub.
+- *Merge:* combine two lines of work into one.
+- *Publish:* the page is on the internet for readers.

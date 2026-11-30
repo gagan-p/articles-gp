@@ -6,7 +6,7 @@
 Essays written in org, published as a static site on GitHub Pages.
 
 - Write: =articles_original_org/<name>.org=
-- Read the full process first: [[file:how_to_30Nov26.org][how_to_30Nov26.org]]
+- Read the full process first: [[file:how_to_01Dec26.org][how_to_01Dec26.org]]
 
 # Local Variables:
 # fill-column: 72
