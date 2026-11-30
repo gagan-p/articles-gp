@@ -4,6 +4,8 @@ project:
   render:
     - "**/*.qmd"
     - "!articles_original_org/**"
+  resources:
+    - "articles-img/**"
 
 website:
   title: "Articles"
