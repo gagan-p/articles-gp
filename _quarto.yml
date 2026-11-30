@@ -2,7 +2,10 @@ project:
   type: website
   output-dir: publish-final
   render:
+    - "**/*.qmd"
     - "!articles_original_org/**"
+  resources:
+    - "articles-img/**"
 
 website:
   title: "Articles"

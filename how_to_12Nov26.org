@@ -1,0 +1,375 @@
+# -*- fill-column: 72 -*-
+#+TITLE:  How This Site Is Built
+#+AUTHOR: gp
+#+DATE: 2026-11-12
+#+STARTUP: overview indent
+#+OPTIONS: toc:3 num:t ^:nil
+#+PROPERTY: header-args :exports both :eval no-export
+#+PROPERTY: header-args:<lang> :results output
+
+# Local Variables:
+# fill-column: 72
+# eval: (progn (visual-line-mode 1) (setq-local buffer-display-table (or buffer-display-table (make-display-table))) (aset buffer-display-table ?\r []))
+# End:
+
+* What we wanted
+
+Write essays as org files, publish them as a static site.
+
+- Source of truth: =articles_original_org/*.org=.
+- Publish: GitHub Pages, from the =gh-pages= branch.
+- Diagrams drawn from source blocks, not from images.
+- Charts are interactive OJS cells that run in the browser.
+- Diagram and chart source hidden in the published page.
+
+* Before the org setup: the qmd files
+
+Some articles were written directly as =.qmd= before the org pipeline
+existed. They have no org source:
+
+- =comparative_geopolitical_analysis_2019_2024=
+- =deepseek_renting_the_floor=
+- =magnificent-parrot-concise=
+- =magnificent-parrot-part-two=
+- =orange-economy-critique=
+- =tariff-liberalization=
+
+The convert step only writes =.qmd= from =.org=. It never touches these
+six, so they publish as they are. Their history is in git only.
+Editing them is safe; regenerating them is not possible.
+
+* Directory layout
+
+#+begin_example
+articles_original_org/
+  test_dir/     scratch buffer, like Emacs *scratch*: used to test items
+#+end_example
+
+* The pipeline: org to qmd to HTML to GitHub Pages
+
+1. You edit =articles_original_org/<name>.org= and push.
+2. =.github/workflows/org-to-qmd.yml= (Convert org to qmd) runs. It
+   writes =articles/<name>.qmd= and commits it.
+3. =.github/workflows/render.yml= (Render and Deploy Quarto Site) runs
+   after step 2 succeeds. It renders the whole project to
+   =publish-final/= and pushes that to the =gh-pages= branch.
+4. GitHub Pages serves =gh-pages=.
+
+** What the convert step does to each org file
+
+- =quarto pandoc --from org= produces markdown.
+- =sed= turns fences for =ojs, python, r, julia, mermaid, d2, dot,
+  pic, ditaa= into Quarto cell form, =```{lang}=.
+- =awk= (pikchr): each pikchr block becomes an R chunk that calls
+  =pikchr()= from the R =pikchr= package, with =#| echo: false=.
+- =awk= (OJS): each OJS cell is wrapped in a block ending in =return=.
+  Declarations get =const=, a top-level =]= gets a =;=, and the cell
+  gets =//| echo: false=.
+- =sed= removes the org TODO/DONE span markup, so headings show no
+  DONE or TODO labels.
+
+** Why each piece exists
+
+- *pikchr through R, not a Quarto extension.* The extension
+  =quarto-ext/pikchr= does not exist on GitHub. The R package does,
+  and it renders through Quarto (verified locally, one SVG).
+- *OJS wrapped in blocks.* Quarto rejects a declaration followed by a
+  second top-level expression. The checker confirmed all 11 cells in
+  the article parse.
+- *Hidden source.* Readers see charts and diagrams, not the code.
+
+* Branches: what publishes and what does not
+
+- =main= is what publishes. Render runs only on pushes to =main=, and
+  on a successful Convert run on =main=.
+- =feat/tools-image= is a working branch. We use it to build the tools
+  image and to test convert changes. Its commits do not publish.
+- To test a branch, run Convert by hand with =workflow_dispatch=.
+  Render cannot be tested this way: its checkout step pins =ref: main=,
+  so a manual run renders =main=, not the branch.
+- Merging the branch into =main= is what publishes the work.
+
+* Packages and caching
+
+** What is cached, and where
+
+Caching uses =actions/cache=. Each entry has a key of the form
+=<tool>-${{ runner.os }}-v1=. A cache hit restores the saved files; a
+miss runs the install step.
+
+| Tool | Cached path | Key |
+|---|---|---|
+| pikchr | =/opt/tools/bin/pikchr= | =pikchr-…-v1= |
+| d2 | =/opt/tools/bin/d2= | =d2-…-v1= |
+| Graphviz | =/opt/tools/bin/{dot,neato,…}= | =graphviz-…-v1= |
+| ditaa | =/opt/tools/ditaa/ditaa.jar= | =ditaa-…-v1= |
+| gnuplot | =/opt/tools/bin/gnuplot= | =gnuplot-…-v1= |
+| R | =/opt/tools/bin/Rscript= | =r-…-v1= |
+| pip | =~/.cache/pip= | =pip-…-v1= |
+| Quarto extensions | =/opt/tools/quarto-extensions= | =quarto-extensions-…-v1= |
+
+The R row caches one binary, =Rscript=. It does not cache the R
+packages, and it does not cache the shared libraries the binary needs.
+
+** Updating a tool
+
+To force a fresh install of one tool, change its =v1= to =v2= in its
+key, in every file that uses it. The install steps live in
+=install-deps.yml=. The render workflow repeats the same keys, so
+change both files together.
+
+The file =install-deps.yml= says the same thing in its header.
+
+** Known problems with this process
+
+- *The R packages are never installed in CI.* The render job does not
+  install =knitr=, =pikchr=, or =d2r=. Only =install-r-pkgs.yml= does
+  that, and =render.yml= does not call it. So the pikchr chunks will
+  fail on CI, even though they render locally.
+- *The R cache step is broken.* Its =if:= tests
+  =steps.cache-r.outputs.cache-r=, which does not exist. The condition
+  is always true, so =r-base= is reinstalled on every run.
+- *Cache names are repeated.* The same key appears in two files,
+  =install-deps.yml= and =render.yml=. Changing one and not the other
+  will silently cache-miss.
+- *The tools image is built but unused.* =build-tools-image.yml=
+  pushes =ghcr.io/…/articles-gp-tools=. No workflow in the repo runs
+  on that image (no =container:= key), so it saves nothing yet.
+
+* What we achieved
+
+- The convert step runs green on =feat/tools-image=.
+- The tools image builds locally from =Containerfile= (podman, tag
+  =articles-gp-tools:test=). Nothing is pushed yet.
+- Inside that image, the main article renders with all 5 SVGs.
+- Whole-site render (on a scratch copy, same as the render job):
+  - Before the fix, Quarto rendered zero pages. The =render:= list in
+    =_quarto.yml= had only an exclusion, so Quarto treated it as
+    "render nothing". The fix is applied to =_quarto.yml= in the repo.
+  - After the fix, 12 pages render. Remaining problems are below.
+
+* Remaining render problems (found by the whole-site test)
+
+- =comparative_geopolitical_analysis_2019_2024.qmd= (qmd-only):
+  =ERROR: OJS parsing failed on line 450=. Its OJS cell needs a hand
+  fix. The checker is the way to find it.
+- =renting_the_floor.qmd=: =Div at line 17 unclosed=. The converted
+  org has an unbalanced =#+begin_export html= block.
+- =deepseek_renting_the_floor.qmd= (qmd-only): renders, but is a
+  stray copy and should be removed.
+
+* Known gaps (open)
+
+- *Containerfile still installs missing extensions.* Lines 58-61 run
+  =quarto add quarto-ext/pikchr= and =mcanouil/quarto-d2=. Neither
+  exists on GitHub. This is why the Build Tools Image workflow fails.
+- *Same bad names in =install-deps.yml= (lines 187-188).*
+- *D2 has no confirmed extension.* The one I found is
+  =data-intuitive/quarto-d2=, not yet tested here.
+- *Debug step still in =org-to-qmd.yml=.* Remove it once the output
+  is confirmed.
+- *=renting_the_floor.md= in =articles_original_org/=.* A =.md= file
+  with code blocks makes Quarto abort the site render. Move or delete it.
+- *Duplicate review.* The Deepseek and Kimi K3 review files are
+  duplicates. We chose to keep the Kimi K3 copy, renamed with a
+  =_wip_12Nov26= suffix. The rename and delete are written but not run.
+- *Checker lives in the scratch folder.* =check_ojs.mjs= is in a
+  temporary folder, so it will be lost. Move it into =scripts/=.
+
+* Next changes
+
+1. Install the R packages in the render job, and cache the R library
+   directory, not just the binary. Key it on the package list so a
+   change to the list forces a reinstall.
+2. Fix the =if:= in the R install step to test =cache-hit=.
+3. Fix the extension names in =Containerfile= and =install-deps.yml=.
+4. Remove the debug step from =org-to-qmd.yml=.
+5. Move or delete =renting_the_floor.md=.
+6. Decide, per qmd-only file, whether the =.qmd= stays the source or
+   gets rebuilt as an org file.
+7. Move =check_ojs.mjs= into =scripts/= and call it from CI.
+8. Test D2 through =data-intuitive/quarto-d2= the same way pikchr was
+   tested.
+9. Make the render checkout use the branch that was dispatched, or
+   document that it always renders =main=.
+10. Execute the restructure plan in =RESTRUCTURE_PLAN.md=, which has
+    not started.
+
+* Code block to graphic pipeline
+
+Every diagram starts as an org source block and ends as HTML. The
+steps are the same for every type. Only the route in the middle
+changes.
+
+#+begin_src pikchr
+S: box "org #+begin_src <lang>"
+arrow
+P: box "quarto pandoc"
+arrow
+F: box "qmd fence"
+arrow
+R: box "rewrite rule (sed / awk)"
+arrow
+C: box "qmd cell (chunk or {lang})"
+arrow
+H: box "render: HTML"
+#+end_src
+
+| Type | Route inside the render | Status |
+|------+-------------------------+--------|
+| pikchr, pic | R chunk calls =pikchr()= → inline SVG | works |
+| mermaid | ={mermaid}= → inline div, browser draws | works |
+| dot | ={dot}= → Quarto Graphviz → inline SVG | works |
+| ojs | ={ojs}= → runs in the browser (web server needed locally) | works |
+| d2 | ={d2}= has no engine → shows source | not working; plan: R chunk calls =d2= → inline SVG |
+| ditaa | disabled (commented out in the convert workflow) | off |
+| asymptote, tikz | not added | planned |
+
+** Case: pikchr
+
+#+begin_src pikchr
+S: box "org: begin_src pikchr"
+arrow
+F: box "qmd fence: ```pikchr"
+arrow
+R: box "awk: rewrite to R chunk"
+arrow
+C: box "```{r} calls pikchr()"
+arrow
+H: box "inline SVG in HTML" fill lightgreen
+#+end_src
+
+** Case: pic
+
+#+begin_src pikchr
+S: box "org: begin_src pic"
+arrow
+F: box "qmd fence: ```pic"
+arrow
+R: box "awk: same rule as pikchr"
+arrow
+C: box "```{r} calls pikchr()"
+arrow
+H: box "inline SVG in HTML" fill lightgreen
+#+end_src
+
+** Case: mermaid
+
+#+begin_src pikchr
+S: box "org: begin_src mermaid"
+arrow
+F: box "qmd fence: ```mermaid"
+arrow
+R: box "sed: rewrite to {mermaid}"
+arrow
+C: box "```{mermaid} cell"
+arrow
+H: box "browser draws it (mermaid.js)" fill lightgreen
+#+end_src
+
+** Case: dot
+
+#+begin_src pikchr
+S: box "org: begin_src dot"
+arrow
+F: box "qmd fence: ```dot"
+arrow
+R: box "sed: rewrite to {dot}"
+arrow
+C: box "```{dot} cell"
+arrow
+H: box "Quarto Graphviz: inline SVG" fill lightgreen
+#+end_src
+
+** Case: d2
+
+#+begin_src pikchr
+S: box "org: begin_src d2"
+arrow
+F: box "qmd fence: ```d2"
+arrow
+R: box "sed: rewrite to {d2}"
+arrow
+C: box "```{d2} cell, no engine"
+arrow
+H: box "shows source text (NOT WORKING)" fill pink
+#+end_src
+
+** Case: ojs
+
+#+begin_src pikchr
+S: box "org: begin_src ojs"
+arrow
+F: box "qmd fence: ```ojs"
+arrow
+R: box "sed + awk: {ojs}, block, return"
+arrow
+C: box "```{ojs} cell"
+arrow
+H: box "browser runs it (needs web server)" fill lightgreen
+#+end_src
+
+** Case: ditaa (off)
+
+#+begin_src pikchr
+S: box "org: begin_src ditaa"
+arrow
+F: box "qmd fence: ```ditaa"
+arrow
+R: box "rule removed (commented out)"
+arrow
+C: box "fence stays plain code"
+arrow
+H: box "shows source text (OFF)" fill lightgray
+#+end_src
+
+** Case: asymptote (planned)
+
+#+begin_src pikchr
+S: box "org: begin_src asymptote"
+arrow
+F: box "qmd fence: ```asymptote"
+arrow
+R: box "planned: R chunk runs asy -f svg"
+arrow
+C: box "planned: ```{r} chunk"
+arrow
+H: box "planned: inline SVG" fill lightyellow
+#+end_src
+
+** Case: tikz (planned)
+
+#+begin_src pikchr
+S: box "org: begin_src tikz"
+arrow
+F: box "qmd fence: ```tikz"
+arrow
+R: box "planned: R chunk runs latex, dvisvgm"
+arrow
+C: box "planned: ```{r} chunk"
+arrow
+H: box "planned: inline SVG" fill lightyellow
+#+end_src
+
+Test source for every type: =articles_original_org/orig_for_test.org=
+(one block of each type, three per type).
+
+* How to check your work
+
+- Local OJS check (after a convert pull):
+  #+begin_src sh
+  node check_ojs.mjs articles/<name>.qmd
+  #+end_src
+  Expect =0 failed=.
+- Local render of one article:
+  #+begin_src sh
+  quarto render articles/<name>.qmd --to html
+  #+end_src
+- Preview OJS charts. They need a web server, not =file://=:
+  #+begin_src sh
+  python3 -m http.server 8000 --directory articles
+  #+end_src
+- Run Convert on a branch without merging:
+  #+begin_src sh
+  gh workflow run "Convert org to qmd" --ref <branch> -R gagan-p/articles-gp
+  #+end_src

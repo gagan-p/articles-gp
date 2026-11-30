@@ -1,0 +1,68 @@
+#+begin_src pikchr
+gap=1.5
+margin=.15
+#TP=Text Placement
+
+HouseKeepers: box "Interior ΓÇö support, maintenance, integration" big  fit
+InOwns: text "India owns this" big color blue with .c at gap/4 above last box.ne
+arrow from last text.sw left until even with last box.n then down to last box.n dotted color blue
+
+AppGr:[
+right
+ERP: box "ERP"
+CRM: box "CRM"
+CBS: box "Core" "Banking"
+TRD: box "Trading" " Apps"
+EntApps: box "Other" "Apps"
+Oth: box "..." "..."
+] with .c at gap below HouseKeepers.c
+
+
+AppLabel: box at AppGr width AppGr.wid+2*margin height AppGr.height+2*margin
+TP1: line invis from margin west of last box.sw up last.ht "Renters" aligned big
+TP2: line invis from margin above last box.n right last.wid/2 "Applications" aligned big
+InOps: text "India operates primarily here" big color blue with .c at gap/2 above AppGr.w
+arrow color blue from .5 between last text.sw and last text.s down until even with last box.n then to last box.nw dotted
+
+MWFRGr:[
+right
+FRW: box "Framework"
+LIBS: box "Libraries"
+SDKS: box "SDKS""APIs"
+CLNT: box "Agents""Clients"
+PRT: box "Protocols""Formats""Standards"
+MW: box "MiddleWare"
+OthMW: box "Others" "....""....."
+] with .c at gap below AppGr.c
+
+MWLabel: box at MWFRGr width MWFRGr.wid+2*margin height MWFRGr.height+2*margin
+TP3: line invis from 2*margin west of last box.sw up last.ht "Plumbers" aligned big
+TP4: line invis from margin west of last box.sw up last.ht "& Fixtures" aligned big
+TP5: line invis from margin above last box.n right last.wid/2  "Frameworks | Libraries | Tools "aligned big
+InInnove: text "India has Marginal Presence here" big color blue with .c at gap/2 above MWFRGr.w
+arrow color blue from .5 between last text.sw and last text.s down until even with last box.n then to last box.nw dotted
+
+FnGr:[
+right
+OS: box "OS"
+DB: box "Datadase"
+Agr: box "Concensus""Leader Selection" width 150%
+MQ: box "Message Queue""Buffers" width 150%
+Crypt: box "Secrets""Identity""Encryption"
+Store: box "Index""Retrival"
+Oth: box "....""....""....."
+] with .c at gap below MWFRGr.c
+
+FnLabel: box at FnGr width FnGr.wid+2*margin height FnGr.height+2*margin
+TP6: line invis from margin west of last box.sw up last.ht "Floor Owners" aligned big
+TP7: line invis from margin above last box.n right last.wid/2  "Foundational Software" aligned big
+
+
+arrow right from AppLabel.e down until even with .5 between MWLabel.e and MWLabel.ne then left to .5 between MWLabel.e and MWLabel.ne
+TP8: line invis from margin east of last.se up last.ht "depends on" aligned 
+arrow right from .5 between MWLabel.e and MWLabel.se down until even with .5 between FnLabel.e and FnLabel.ne then left to .5 between FnLabel.e and FnLabel.ne
+TP9:line invis from margin east of last.se up last.ht "depends on" aligned 
+InInnove: text "Exceptions exist, but negligible, recent developments are encouraging" big color blue with .c at gap/2 above FnGr.w
+arrow color blue from .5 between last text.sw and last text.s down until even with last box.n then to last box.nw dotted
+
+#+end_src
