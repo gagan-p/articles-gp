@@ -160,7 +160,7 @@ There are two observations
   to AADHAAR number + AADHAAR linked mobile number
 - 5. Once a claimant is registered, there seems no way to re-register
 
-#+NAME: fig:claim-status   
+#+NAME: fig-claim-status
 #+CAPTION: The Claim status
 #+ATTR_HTML: :width 72ch :style width:72ch; max-width:100%;
 [[file:../articles-img/00010-0002-claim-status-dashboard-redacted.png]]
@@ -202,10 +202,10 @@ Before we proceed lets note few points
 - a) The deficiency rectification portal needs a "CRN No" at its login
   screen
 - b) There is no nomenclature of a "CRN No" in the "Depositors
-  registration " or "Depositor Log in" flow.See [[fig:claim-status][Claim status dashboard]]
+  registration " or "Depositor Log in" flow.See [[#fig-claim-status][Claim status dashboard]]
 - c) We also see a deficiency code , see the image below
 
-#+NAME: fig:The-deficiency 
+#+NAME: fig-The-deficiency
 #+CAPTION: The deficiency on the portal 
 #+ATTR_HTML: :width 72ch :style width:72ch; max-width:100%;
 [[file:../articles-img/00010-0003-deficiency-helper-text-redacted.png]]
@@ -213,8 +213,8 @@ Before we proceed lets note few points
 but the [[https://mocresubmit.crcs.gov.in/resubmission/#/deficiency-code-description][published deficiency code]]  on the portal does not have this
 specific code description.
 
-Now we will explore the deficiency per se, See [[fig:claim-status][Claim status dashboard]].
-When we read the [[fig:The-deficiency][deficiency-note]], this wants the depositor/claimant to
+Now we will explore the deficiency per se, See [[#fig-claim-status][Claim status dashboard]].
+When we read the [[#fig-The-deficiency][deficiency-note]], this wants the depositor/claimant to
 update the "Account No". Lets explore the actual deficiency, what I
 note
 
@@ -233,7 +233,7 @@ wrong, where as the "Membership No" is wrong.
 
 * The rectification attempt 
 
-#+NAME: fig:The-Rectification-Process 
+#+NAME: fig-The-Rectification-Process
 #+CAPTION: The deficiency on the portal 
 #+ATTR_HTML: :width 72ch :style width:72ch; max-width:100%;
 [[file:../articles-img/00010-0004-deficiency-rectification-redacted.png]]
@@ -241,7 +241,7 @@ wrong, where as the "Membership No" is wrong.
 - c) I cant do anything on the "Account No" as that is the right one,
   the action item is explicitly mentioned in the helper text
 
-#+NAME: fig:The-Rectification-Action Item 
+#+NAME: fig-The-Rectification-Action-Item
 #+CAPTION: The rectification action 
 #+ATTR_HTML: :width 72ch :style width:72ch; max-width:100%;
 [[file:../articles-img/00010-0005-deficiency-actionitem-redacted.png]]
@@ -251,7 +251,7 @@ wrong, where as the "Membership No" is wrong.
 
 * The bottleneck 
   
-#+NAME: fig:The-Rectification-Deadend 
+#+NAME: fig-The-Rectification-Deadend
 #+CAPTION: The rectification dead end  
 #+ATTR_HTML: :width 72ch :style width:72ch; max-width:100%;
 [[file:../articles-img/00010-0006-rectification-failure-submision-redacted.png]]
@@ -283,7 +283,7 @@ An investor can hold two accounts in each scheme. Aadhaar is already a
 globally unique identifier, so an account path built on it is unique
 without any local number.
 
-#+NAME: fig:identity-pyramid
+#+NAME: fig-identity-pyramid
 #+begin_src text
                    Regulator
                ------------------
@@ -331,7 +331,7 @@ property a depositor's account path needs.
 I opened the update form and checked the account number against the
 passbook. It matches. The portal's own helper text says the account
 number does not match the society's records,and advises contacting
-the society. We have already observed [[fig:The-Rectification-Deadend][the dead end]] with the error  
+the society. We have already observed [[#fig-The-Rectification-Deadend][the dead end]] with the error  
 
 #+begin_quote
 Claim with Other membership number in same society already processed
