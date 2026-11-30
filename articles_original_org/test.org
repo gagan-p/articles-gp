@@ -1,0 +1,67 @@
+#+TITLE: Pipeline Test
+#+AUTHOR: gp
+#+DATE: 2026-11-30
+
+This is a test page for the publishing pipeline. Each section has two
+examples of one type. Images come from =articles-img/=.
+
+* pikchr
+#+begin_src pikchr
+box "pikchr-A" ; arrow ; circle "x"
+#+end_src
+
+#+begin_src pikchr
+box "pikchr-B" ; arrow ; circle "y"
+#+end_src
+
+* pic
+#+begin_src pic
+box "pic-A";
+#+end_src
+
+#+begin_src pic
+box "pic-B";
+#+end_src
+
+* mermaid
+#+begin_src mermaid
+flowchart LR
+  MA1 --> MA2
+#+end_src
+
+#+begin_src mermaid
+flowchart LR
+  MB1 --> MB2
+#+end_src
+
+* dot
+#+begin_src dot
+digraph DA { dotA1 -> dotA2 }
+#+end_src
+
+#+begin_src dot
+digraph DB { dotB1 -> dotB2 }
+#+end_src
+
+* d2
+#+begin_src d2
+d2A1 -> d2A2
+#+end_src
+
+#+begin_src d2
+d2B1 -> d2B2
+#+end_src
+
+* ojs
+#+begin_src ojs
+Plot.plot({marks: [Plot.dot([{x: 1, y: 1}, {x: 2, y: 3}], {x: "x", y: "y"})]})
+#+end_src
+
+#+begin_src ojs
+Plot.plot({marks: [Plot.dot([{x: 1, y: 2}, {x: 3, y: 1}], {x: "x", y: "y"})]})
+#+end_src
+
+* images
+[[file:../articles-img/00010-0001-depositor-reg+login_redacted.png]]
+
+[[file:../articles-img/00010-0002-claim-status-dashboard-redacted.png]]
