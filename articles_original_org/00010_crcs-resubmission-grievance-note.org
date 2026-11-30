@@ -403,13 +403,6 @@ On a system level
 Use an existing globally unique identifier, so that one identity does
 not need several IDs.
   
-* Until it is fixed
-
-File on CPGRAMS (pgportal.gov.in), under the Ministry of Cooperation.
-The portal helpdesk numbers on its welcome screen should be checked
-before calling. For "AOF/MF not uploaded" blocks, contact the society
-concerned.
-
 * Footnotes
 
 [fn:1] Pinak Pani Mohanty v. Union of India and Ors., I.A. No. 56308 of
