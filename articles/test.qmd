@@ -1,0 +1,115 @@
+---
+css: styles.css
+author: gp
+date: 2026-11-30
+title: Pipeline Test
+---
+
+This is a test page for the publishing pipeline. Each section has two
+examples of one type. Images come from `articles-img/`{.verbatim}.
+
+# pikchr
+
+```{r}
+#| echo: false
+library(pikchr)
+pikchr(r"---(
+box "pikchr-A" ; arrow ; circle "x"
+)---")
+```
+
+```{r}
+#| echo: false
+library(pikchr)
+pikchr(r"---(
+box "pikchr-B" ; arrow ; circle "y"
+)---")
+```
+
+# pic
+
+```{r}
+#| echo: false
+library(pikchr)
+pikchr(r"---(
+box "pic-A";
+)---")
+```
+
+```{r}
+#| echo: false
+library(pikchr)
+pikchr(r"---(
+box "pic-B";
+)---")
+```
+
+# mermaid
+
+```{mermaid}
+flowchart LR
+  MA1 --> MA2
+```
+
+```{mermaid}
+flowchart LR
+  MB1 --> MB2
+```
+
+# dot
+
+```{dot}
+digraph DA { dotA1 -> dotA2 }
+```
+
+```{dot}
+digraph DB { dotB1 -> dotB2 }
+```
+
+# d2
+
+```{r}
+#| echo: false
+#| results: asis
+src <- r"---(
+d2A1 -> d2A2
+)---"
+f <- tempfile(fileext = ".d2"); writeLines(src, f)
+out <- tempfile(fileext = ".svg")
+system2("d2", c(f, out))
+cat(paste(readLines(out), collapse = ""))
+```
+
+```{r}
+#| echo: false
+#| results: asis
+src <- r"---(
+d2B1 -> d2B2
+)---"
+f <- tempfile(fileext = ".d2"); writeLines(src, f)
+out <- tempfile(fileext = ".svg")
+system2("d2", c(f, out))
+cat(paste(readLines(out), collapse = ""))
+```
+
+# ojs
+
+```{ojs}
+//| echo: false
+{
+return Plot.plot({marks: [Plot.dot([{x: 1, y: 1}, {x: 2, y: 3}], {x: "x", y: "y"})]})
+}
+```
+
+```{ojs}
+//| echo: false
+{
+return Plot.plot({marks: [Plot.dot([{x: 1, y: 2}, {x: 3, y: 1}], {x: "x", y: "y"})]})
+}
+```
+
+# images
+
+![](../articles-img/00010-0001-depositor-reg+login_redacted.png)
+
+![](../articles-img/00010-0002-claim-status-dashboard-redacted.png)
