@@ -195,6 +195,165 @@ The file =install-deps.yml= says the same thing in its header.
 10. Execute the restructure plan in =RESTRUCTURE_PLAN.md=, which has
     not started.
 
+* Code block to graphic pipeline
+
+Every diagram starts as an org source block and ends as HTML. The
+steps are the same for every type. Only the route in the middle
+changes.
+
+#+begin_src pikchr
+S: box "org #+begin_src <lang>"
+arrow
+P: box "quarto pandoc"
+arrow
+F: box "qmd fence"
+arrow
+R: box "rewrite rule (sed / awk)"
+arrow
+C: box "qmd cell (chunk or {lang})"
+arrow
+H: box "render: HTML"
+#+end_src
+
+| Type | Route inside the render | Status |
+|------+-------------------------+--------|
+| pikchr, pic | R chunk calls =pikchr()= → inline SVG | works |
+| mermaid | ={mermaid}= → inline div, browser draws | works |
+| dot | ={dot}= → Quarto Graphviz → inline SVG | works |
+| ojs | ={ojs}= → runs in the browser (web server needed locally) | works |
+| d2 | ={d2}= has no engine → shows source | not working; plan: R chunk calls =d2= → inline SVG |
+| ditaa | disabled (commented out in the convert workflow) | off |
+| asymptote, tikz | not added | planned |
+
+** Case: pikchr
+
+#+begin_src pikchr
+S: box "org: begin_src pikchr"
+arrow
+F: box "qmd fence: ```pikchr"
+arrow
+R: box "awk: rewrite to R chunk"
+arrow
+C: box "```{r} calls pikchr()"
+arrow
+H: box "inline SVG in HTML" fill lightgreen
+#+end_src
+
+** Case: pic
+
+#+begin_src pikchr
+S: box "org: begin_src pic"
+arrow
+F: box "qmd fence: ```pic"
+arrow
+R: box "awk: same rule as pikchr"
+arrow
+C: box "```{r} calls pikchr()"
+arrow
+H: box "inline SVG in HTML" fill lightgreen
+#+end_src
+
+** Case: mermaid
+
+#+begin_src pikchr
+S: box "org: begin_src mermaid"
+arrow
+F: box "qmd fence: ```mermaid"
+arrow
+R: box "sed: rewrite to {mermaid}"
+arrow
+C: box "```{mermaid} cell"
+arrow
+H: box "browser draws it (mermaid.js)" fill lightgreen
+#+end_src
+
+** Case: dot
+
+#+begin_src pikchr
+S: box "org: begin_src dot"
+arrow
+F: box "qmd fence: ```dot"
+arrow
+R: box "sed: rewrite to {dot}"
+arrow
+C: box "```{dot} cell"
+arrow
+H: box "Quarto Graphviz: inline SVG" fill lightgreen
+#+end_src
+
+** Case: d2
+
+#+begin_src pikchr
+S: box "org: begin_src d2"
+arrow
+F: box "qmd fence: ```d2"
+arrow
+R: box "sed: rewrite to {d2}"
+arrow
+C: box "```{d2} cell, no engine"
+arrow
+H: box "shows source text (NOT WORKING)" fill pink
+#+end_src
+
+** Case: ojs
+
+#+begin_src pikchr
+S: box "org: begin_src ojs"
+arrow
+F: box "qmd fence: ```ojs"
+arrow
+R: box "sed + awk: {ojs}, block, return"
+arrow
+C: box "```{ojs} cell"
+arrow
+H: box "browser runs it (needs web server)" fill lightgreen
+#+end_src
+
+** Case: ditaa (off)
+
+#+begin_src pikchr
+S: box "org: begin_src ditaa"
+arrow
+F: box "qmd fence: ```ditaa"
+arrow
+R: box "rule removed (commented out)"
+arrow
+C: box "fence stays plain code"
+arrow
+H: box "shows source text (OFF)" fill lightgray
+#+end_src
+
+** Case: asymptote (planned)
+
+#+begin_src pikchr
+S: box "org: begin_src asymptote"
+arrow
+F: box "qmd fence: ```asymptote"
+arrow
+R: box "planned: R chunk runs asy -f svg"
+arrow
+C: box "planned: ```{r} chunk"
+arrow
+H: box "planned: inline SVG" fill lightyellow
+#+end_src
+
+** Case: tikz (planned)
+
+#+begin_src pikchr
+S: box "org: begin_src tikz"
+arrow
+F: box "qmd fence: ```tikz"
+arrow
+R: box "planned: R chunk runs latex, dvisvgm"
+arrow
+C: box "planned: ```{r} chunk"
+arrow
+H: box "planned: inline SVG" fill lightyellow
+#+end_src
+
+Test source for every type: =articles_original_org/orig_for_test.org=
+(one block of each type, three per type).
+
 * How to check your work
 
 - Local OJS check (after a convert pull):

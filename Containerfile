@@ -54,12 +54,6 @@ RUN Rscript -e "install.packages(c('knitr','rmarkdown','remotes','pikchr'), repo
  && Rscript -e "remotes::install_github('elipousson/d2r')" \
  && Rscript -e "library(knitr); library(pikchr); library(d2r)"
 
-# Quarto extensions; render.yml copies these into _extensions/
-RUN mkdir -p /opt/quarto-extensions && cd /opt/quarto-extensions \
- && printf 'project:\n  type: default\n' > _quarto.yml \
- && quarto add --no-prompt quarto-ext/pikchr \
- && quarto add --no-prompt mcanouil/quarto-d2
-
 # Fail the build by name if any tool is missing from PATH
 RUN for t in quarto groff pic eqn chem asy pikchr d2 dot ditaa \
              gnuplot plantuml svgbob R python tlmgr pdflatex; do \
