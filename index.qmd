@@ -10,3 +10,4 @@ title: "Articles"
 - [When your LLM says "I am Sorry" and AI eating IT Service Jobs](articles/magnificent-parrot-concise.html)
 - [Its not that LLMs do not mean it when they say it](articles/magnificent-parrot-part-two.html)
 - [A refund portal that cannot take a grievance](articles/00010-crcs-resubmission-grievance-note-30nov26.html)
+- [Digital in Air: A GST Tragedy](articles/digital_in_air_a_gst_tragedy.html)
